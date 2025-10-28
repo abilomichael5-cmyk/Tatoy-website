@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tatoy's Manokan & Seafood Restaurant</title>
+  <meta name="description" content="Tatoy's Manokan & Seafood - Authentic Taste of Iloilo since the 1970s">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 20px;
+    }
+    .category-box {
+      background-color: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .category-box h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+      font-size: 28px;
+      border-bottom: 2px solid #ddd;
+      padding-bottom: 10px;
+    }
+    .cards-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+    .card {
+      background-color: #fafafa;
+      border-radius: 10px;
+      overflow: hidden;
+      width: 220px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+    .card:hover { transform: translateY(-5px); }
+    .card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+    .body {
+      padding: 10px;
+      text-align: center;
+    }
+    .body h3 { margin: 10px 0 5px; font-size: 18px; color: #333; }
+    .body p { font-size: 14px; color: #666; margin-bottom: 10px; }
+    .price { font-weight: bold; color: #e63946; font-size: 16px; }
+    :root{
+      --warm-1:#FFCF66;
+      --warm-2:#FF6B3D;
+      --sea-1:#0077A3;
+      --muted:#f6f6f6;
+      --card-shadow:0 6px 18px rgba(0,0,0,0.12);
+      --max-width:1200px;
+    }
+    *{box-sizing:border-box}
+    body{font-family:Montserrat,Arial,sans-serif;margin:0;color:#222;background:#fff;line-height:1.5}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--max-width);margin:0 auto;padding:1.25rem}
+
+    header{background:white;position:sticky;top:0;z-index:40;border-bottom:1px solid rgba(0,0,0,0.06)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:.75rem 1rem}
+    .logo{display:flex;align-items:center;gap:.75rem}
+    .logo img{height:56px;border-radius:8px;object-fit:cover}
+    .brand{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--sea-1)}
+    nav ul{display:flex;gap:1rem;list-style:none;margin:0;padding:0}
+    .cta{background:var(--warm-2);color:white;padding:.5rem .9rem;border-radius:8px;font-weight:600}
+    .mobile-toggle{display:none}
+
+    .hero{position:relative;min-height:60vh;display:flex;align-items:center;color:white}
+    .hero .bg{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092?q=80&w=1600&auto=format&fit=crop');background-size:cover;background-position:center;filter:brightness(.55)}
+    .hero .overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.35),rgba(0,0,0,0.6))}
+    .hero .content{position:relative;z-index:2;padding:2rem;max-width:1100px;margin:0 auto}
+    .hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);margin:0 0 .5rem}
+    .hero p{font-size:1.1rem;margin:0 0 1rem;opacity:.95}
+    .btn{display:inline-block;padding:.6rem 1.1rem;border-radius:999px;background:var(--warm-1);font-weight:700;color:#1b1b1b}
+
+    .section{padding:3rem 0}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem}
+    .card{background:white;border-radius:12px;overflow:hidden;box-shadow:var(--card-shadow);display:flex;flex-direction:column}
+    .card img{width:100%;height:160px;object-fit:cover}
+    .card .body{padding:1rem;flex:1}
+    .price{font-weight:700;color:var(--sea-1)}
+
+    .about{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:center}
+    .about img{width:100%;border-radius:12px;box-shadow:var(--card-shadow)}
+    .about .text h2{font-family:'Playfair Display',serif;margin-top:0}
+
+    .order-form{background:var(--muted);padding:2rem;border-radius:12px;box-shadow:var(--card-shadow);max-width:720px;margin:2rem auto}
+    .order-form label{display:block;margin-bottom:.25rem;font-weight:600}
+    .order-form input,.order-form select{width:100%;padding:.6rem;border:1px solid #ccc;border-radius:8px;margin-bottom:1rem}
+    .order-form button{background:var(--warm-2);color:white;padding:.7rem 1.5rem;border:none;border-radius:999px;font-weight:600;cursor:pointer}
+
+    .locations{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+    .loc{background:white;padding:1rem;border-radius:10px;box-shadow:var(--card-shadow)}
+    .map{width:100%;height:200px;border:0;border-radius:8px}
+
+    footer{background:#0b2430;color:white;padding:2rem 0;margin-top:2rem}
+    @media (max-width:900px){
+      .about{grid-template-columns:1fr}
+      .locations{grid-template-columns:1fr}
+      nav ul{display:none}
+      .mobile-toggle{display:block}
+    }
+    footer {
+      background: #0b2430;
+      color: white;
+      text-align: center;
+      padding: 2rem 1rem;
+      margin-top: 3rem;
+    }
+  
+  </style>
+  </head>
+
+<body>
+  <header>
+    <div class="nav">
+      <div class="logo">
+        <img src="https://via.placeholder.com/120x80.png?text=Tatoy%27s" alt="">
+        <div class="brand">Tatoy's Manokan & Seafood</div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#order">Order Online</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#locations">Locations</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="cta" href="#order">Order Now</a>
+    </div>
+  </header>
+
+  </style>
+</head>
+
+  <main>
+
+    <section class="hero" id="home">
+      <div class="bg"></div>
+      <div class="overlay"></div>
+      <div class="content container">
+        <h1>The Authentic Taste of Iloilo</h1>
+        <p>Experience Tatoy's Manokan and Seafood Restaurant since the 1970s — where Ilonggo hospitality meets legendary flavors.</p>
+        <a href="#order" class="btn">Order Now</a>
+      </div>
+    </section>
+
+    <section class="section container" id="menu">
+      <h2 style="font-family:'Playfair Display',serif">Featured Dishes</h2>
+      <p style="margin-top:0;opacity:.8">A selection of our best-loved specialties.</p>
+<div class="category-box">
+  <h2>Chicken</h2>
+  <div class="cards-container">
+    <article class="card">
+      <img src="https://assets.unileversolutions.com/v1/93393012.jpg" alt="Tatoy's Lechon Manok">
+      <div class="body">
+        <h3>Tatoy's Lechon Manok</h3>
+        <p>Roasted chicken, a signature dish. Juicy and flavorful.</p>
+        <div class="price">₱360.00</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://tse1.mm.bing.net/th/id/OIP.H1k2urVBcPPwiA8kkJKh4wHaFj?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Dinuguan Manok">
+      <div class="body">
+        <h3>Dinuguan Manok</h3>
+        <p>Chicken blood stew, rich and savory.</p>
+        <div class="price">₱140.00</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://yummykitchentv.com/wp-content/uploads/2021/01/adobong-atay-recipe-1080x822.jpg" alt="Atay Manok">
+      <div class="body">
+        <h3>Atay Manok</h3>
+        <p>Chicken liver, lightly seasoned and tender.</p>
+        <div class="price">₱290.00</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://i.ytimg.com/vi/6YubXLkpDVg/maxresdefault.jpg" alt="Batikolon">
+      <div class="body">
+        <h3>Batikolon</h3>
+        <p>Chicken gizzard, savory and chewy.</p>
+        <div class="price">₱40.00</div>
+      </div>
+    </article>
+  </div>
+</div>
+<div class="category-box">
+  <h2>Vegetables</h2>
+  <div class="cards-container">
+    <article class="card">
+      <img src="https://tse2.mm.bing.net/th/id/OIP.KdbfuudkPunfVBuOouVeCAHaFj?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Atsara">
+      <div class="body">
+        <h3>Atsara</h3>
+        <p>Pickled papaya relish, sweet and tangy.</p>
+        <div class="price">₱100.00</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://tse3.mm.bing.net/th/id/OIP.DiKn8ZEPYSxQGQmY-9zJBwHaEg?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Chopsuey">
+      <div class="body">
+        <h3>Chopsuey</h3>
+        <p>Stir-fried mixed vegetables, healthy and colorful.</p>
+        <div class="price">₱240.00</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://images.yummy.ph/yummy/uploads/2021/06/spicytofuandkangkongrecipe-2.jpg" alt="Kangkong">
+      <div class="body">
+        <h3>Kangkong</h3>
+        <p>Water spinach sautéed with garlic and spices.</p>
+        <div class="price">₱130.00</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://th.bing.com/th/id/R.4680e8ea332b9662a5b78688914164dd?rik=nzz8aeq%2bGow0zA&riu=http%3a%2f%2f1.bp.blogspot.com%2f-6HbYrmO5yRI%2fU1SuPWTELdI%2fAAAAAAAAA0o%2f__uk2v9Ps0g%2fs1600%2fgising%2bgising%2b1.JPG&ehk=v7c%2b%2bnai9zwCjqzQtKoh3rACIeUctXsZgdS4KIrT8z4%3d&risl=&pid=ImgRaw&r=0" alt="Gising Gising">
+      <div class="body">
+        <h3>Gising Gising</h3>
+        <p>Spicy green beans cooked in creamy coconut milk.</p>
+        <div class="price">₱170.00</div>
+      </div>
+    </article>
+  </div>
+</div>
+<div class="category-box">
+  <h2>Seafood</h2>
+  <div class="cards-container">
+    <article class="card">
+      <img src="https://tse3.mm.bing.net/th/id/OIP.lhGfGxQqW14mXxvVY_0QuwHaE8?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Kinilaw na Tangigue">
+      <div class="body">
+        <h3>Kinilaw na Tangigue</h3>
+        <p>Raw mackerel marinated in vinegar and spices.</p>
+        <div class="price">₱190.00</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://tse2.mm.bing.net/th/id/OIP.oBa6MyT60swsSxso31rmXAHaFj?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Kinilaw na Pasayan">
+      <div class="body">
+        <h3>Kinilaw na Pasayan</h3>
+        <p>Raw shrimp marinated in tangy vinegar.</p>
+        <div class="price">₱250.00</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://tse1.mm.bing.net/th/id/OIP.B1p_PnioGzkIsLPq7DtSFwHaE8?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Grilled Lucos">
+      <div class="body">
+        <h3>Grilled Lucos</h3>
+        <p>Fresh white fish grilled to perfection.</p>
+        <div class="price">₱260.00</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://foodkudos.com/wp-content/uploads/2024/11/sizzling-pork-sisig-manila-main.jpg" alt="Sizzling Lucos">
+      <div class="body">
+        <h3>Sizzling Lucos</h3>
+        <p>White fish served on a sizzling plate.</p>
+        <div class="price">₱290.00</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://cookmagazine.ph/wp-content/uploads/2020/04/Sinugba-nga-pantat-from-Zarraga-copy.jpg" alt="Pantat">
+      <div class="body">
+        <h3>Pantat</h3>
+        <p>Grilled stingray, rich in flavor.</p>
+        <div class="price">₱360.00</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://tse1.mm.bing.net/th/id/OIP.RLfpqmuEdqRc_UqANWQbQQHaHa?w=600&h=600&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Boneless Bangrus">
+      <div class="body">
+        <h3>Boneless Bangrus</h3>
+        <p>Boneless milkfish, grilled or fried.</p>
+        <div class="price">₱480.00</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://images.squarespace-cdn.com/content/v1/5d7f2d797a64971f017f10ff/1577352388632-QNW1CV0R5K45LB4F7RIO/ILOILO+DISHES+12.png" alt="Sibingan">
+      <div class="body">
+        <h3>Sibingan</h3>
+        <p>Traditional Ilonggo seafood dish.</p>
+        <div class="price">₱720.00</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://th.bing.com/th/id/OIP.DykuvQpR2sRvkxfPM9JtkgHaEK?o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Camaron">
+      <div class="body">
+        <h3>Camaron</h3>
+        <p>Fresh prawns, steamed or sautéed.</p>
+        <div class="price">₱390.00</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://tse4.mm.bing.net/th/id/OIP.gr9ZCqB-tpaBYDPZisjGkwHaFj?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Managat">
+      <div class="body">
+        <h3>Managat</h3>
+        <p>Delicious seafood medley.</p>
+        <div class="price">₱880.00</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://recipestime.com/wp-content/uploads/2024/05/Ginger-Soy-Glazed-Cod-9-1.webp" alt="Gingaw">
+      <div class="body">
+        <h3>Gingaw</h3>
+        <p>Seafood delicacy with local spices.</p>
+        <div class="price">₱880.00</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://th.bing.com/th/id/R.fcc2234e78536a41d37edcbf86d3fab1?rik=zF731DGFz6tQ6A&riu=http%3a%2f%2fwww.lemanger.fr%2fen%2fwp-content%2fuploads%2f2012%2f01%2fLato-seaweed-salad.jpg&ehk=W05BH8%2bfsrU7v52WP3tQ1UWTIsq%2fJazWPYeP2y8EkEg%3d&risl=&pid=ImgRaw&r=0" alt="Lato ">
+      <div class="body">
+        <h3>Lato </h3>
+        <p>Fresh seaweed salad, tangy and refreshing.</p>
+        <div class="price">₱190.00</div>
+      </div>
+    </article>
+  </div>
+</div>
+
+<div class="category-box">
+  <h2>Soup</h2>
+  <div class="cards-container">
+    <article class="card">
+      <img src="https://whatscookinchicago.com/wp-content/uploads/2023/10/35_file-768x768.png" alt="Fish Soup">
+      <div class="body">
+        <h3>Fish Soup </h3>
+        <p>Fish-based soup, light and flavorful.</p>
+        <div class="price">₱80.00</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://mytourguide.ph/wp-content/uploads/2023/10/Sinigang.jpg" alt="Pasayan Sigang">
+      <div class="body">
+        <h3>Pasayan Sigang</h3>
+        <p>Sour and savory shrimp soup, perfect for any meal.</p>
+        <div class="price">₱370.00</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://newspapers.ph/wp-content/uploads/2024/05/Chicken-Binakol-Recipe.jpg" alt="Binakol">
+      <div class="body">
+        <h3>Binakol </h3>
+        <p>Chicken soup cooked in coconut water, traditional and hearty.</p>
+        <div class="price">₱500.00</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://hokcommercestorage.blob.core.windows.net/hokcommerceitemimages/1b17c57e-ad29-4901-881d-98d5f1aefea8" alt="Nylon Shells">
+      <div class="body">
+        <h3>Nylon Shells</h3>
+        <p>Soup with Nylon Shells pasta, light and comforting.</p>
+        <div class="price">₱270.00</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://www.detourista.com/wp/wp-content/uploads/2015/05/71-Grilled-Diwal-Angel-Wings-150426-211101-800x600.jpg" alt="Diwal">
+      <div class="body">
+        <h3>Diwal </h3>
+        <p>Soup with angel wings clams, seasonal delicacy.</p>
+        <div class="price">₱350.00</div>
+      </div>
+    </article>
+  </div>
+</div>
+<div class="category-box">
+  <h2>Pork</h2>
+  <div class="cards-container">
+    <article class="card">
+      <img src="https://recipes.net/wp-content/uploads/2024/01/how-to-roast-lechon-baboy-1705571231.jpg" alt="Whole Lechon Baboy">
+      <div class="body">
+        <h3>1 Whole Lechon Baboy</h3>
+        <p>Whole roasted pig.</p>
+        <div class="price">₱9,000.00</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://cookingday.net/wp-content/uploads/2024/01/LECHON-BABOY.png" alt="Lechon Baboy 1/4 Kilo">
+      <div class="body">
+        <h3>Lechon Baboy (1/4 Kilo)</h3>
+        <p>Roasted pork.</p>
+        <div class="price">₱275.00/₱300.00</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://4.bp.blogspot.com/-Z8JIlVLZaaQ/WUWyrLXTn4I/AAAAAAAAACo/P8CBlYsIvn4JlLhd3qPgH1TQHznkMIovACLcBGAs/s1600/8300445.jpg" alt="Lechon Baboy 1/2 Kilo">
+      <div class="body">
+        <h3>Lechon Baboy (1/2 Kilo)</h3>
+        <p>Roasted pork.</p>
+        <div class="price">₱550.00/₱600.00</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://tse3.mm.bing.net/th/id/OIP.HTMB5He16pOp8hApwfAR_gHaE8?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Dinuguan Baboy">
+      <div class="body">
+        <h3>Dinuguan Baboy</h3>
+        <p>Pork blood stew.</p>
+        <div class="price">₱140.00</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://images.culinarybite.com/large/exquisite-recipe-atay-ng-baboy-liver.webp" alt="Atay Baboy">
+      <div class="body">
+        <h3>Atay Baboy</h3>
+        <p>Pork Liver.</p>
+        <div class="price">₱45.00</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://i0.wp.com/kristineskitchenblog.com/wp-content/uploads/2023/02/grilled-pork-chops-14-4.jpg?fit=1400%2C2100&ssl=1" alt="Pork Chop">
+      <div class="body">
+        <h3>Pork Chop</h3>
+        <p>Grilled or fried pork chop.</p>
+        <div class="price">₱260.00</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://i2.wp.com/www.downshiftology.com/wp-content/uploads/2023/02/Meatballs-6.jpg" alt="Meatballs">
+      <div class="body">
+        <h3>Meatballs</h3>
+        <p>Seasoned and cooked ground pork.</p>
+        <div class="price">₱260.00</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://s-media-cache-ak0.pinimg.com/736x/84/ac/e4/84ace46fbc7adca62fc57667b80539c6.jpg" alt="Fried Lumpia">
+      <div class="body">
+        <h3>Fried Lumpia</h3>
+        <p>Fried spring rolls.</p>
+        <div class="price">₱260.00</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://tse4.mm.bing.net/th/id/OIP.edbsWGYlaTJiq9Bg81TT_gHaFa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Sizzling Sisig">
+      <div class="body">
+        <h3>Sizzling Sisig</h3>
+        <p>Sizzling minced pork with onions and chili.</p>
+        <div class="price">₱260.00</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://wfg32p.s3.amazonaws.com/media/dishes/chicharon-bulaklak_7628-reg.jpg" alt="Chicharon Bulaklak">
+      <div class="body">
+        <h3>Chicharon Bulaklak</h3>
+        <p>Deep-fried pork mesentery.</p>
+        <div class="price">₱260.00</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://tse1.mm.bing.net/th/id/OIP.Z9wEOllSwJreWoFKVVlMggHaFj?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Lechon Kawali">
+      <div class="body">
+        <h3>Lechon Kawali</h3>
+        <p>Deep-fried crispy pork belly.</p>
+        <div class="price">₱260.00</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://i.pinimg.com/originals/6b/a8/6c/6ba86c65c2819c65230b84371fb8a27f.jpg" alt="Crispy Pata">
+      <div class="body">
+        <h3>Crispy Pata</h3>
+        <p>Deep-fried crispy pork leg.</p>
+        <div class="price">₱580.00 up</div>
+      </div>
+    </article>
+  </div>
+</div>
+<div class="category-box">
+  <h2>Rice</h2>
+  <div class="cards-container">
+    <article class="card">
+      <img src="https://tse4.mm.bing.net/th/id/OIP.RPHqs0ERTlIZ1T9xp_PGqAHaEU?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Plain Rice">
+      <div class="body">
+        <h3>Plain Rice (platter)</h3>
+        <p>Steamed white rice.</p>
+        <div class="price">₱80.00</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://static01.nyt.com/images/2018/02/21/dining/00RICEGUIDE8/00RICEGUIDE8-threeByTwoMediumAt2X.jpg" alt="1 Cup Rice">
+      <div class="body">
+        <h3>1 Cup Rice</h3>
+        <p>A serving of steamed white rice.</p>
+        <div class="price">₱35.00</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://cdn.justgotochef.com/uploads/1692884603-C6679D59-76FB-42D5-A741-E8C0D120D9A8.jpeg?w=815" alt="1/2 Cup Rice">
+      <div class="body">
+        <h3>1/2 Cup Rice</h3>
+        <p>A smaller serving of steamed white rice.</p>
+        <div class="price">₱20.00</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://www.recipetineats.com/wp-content/uploads/2023/08/Garlic-rice_6.jpg?resize=71" alt="Garlic Rice">
+      <div class="body">
+        <h3>Garlic Rice (good for 2 or 3)</h3>
+        <p>Rice fried with garlic.</p>
+        <div class="price">₱110.00</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://www.lifesambrosia.com/wp-content/uploads/Garlic-Rice-Recipe-Photo-9-562x848.jpg" alt="Fried Rice">
+      <div class="body">
+        <h3>Fried Rice (good for 2 or 3)</h3>
+        <p>Rice fried with mixed ingredients.</p>
+        <div class="price">₱120.00</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://tse3.mm.bing.net/th/id/OIP.i2g7rZ_QqAyyOTVa3ZghMgHaEK?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Valenciana">
+      <div class="body">
+        <h3>Valenciana</h3>
+        <p>Rice dish cooked with coconut milk, chicken, and vegetables.</p>
+        <div class="price">₱140.00</div>
+      </div>
+    </article>
+  </div>
+</div>
+<div class="category-box">
+  <h2>Noodles</h2>
+  <div class="cards-container">
+    <article class="card">
+      <img src="https://i.pinimg.com/originals/08/d7/16/08d716bbfcf68f347b1a7a7f78eab042.png" alt="Sotanghon Guisado">
+      <div class="body">
+        <h3>Sotanghon Guisado</h3>
+        <p>Stir-fried glass noodles.</p>
+        <div class="price">₱240.00</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://1.bp.blogspot.com/-4B-F03puj7A/Xud8NdI95fI/AAAAAAAAVHI/ikIQPuPOJggz-NQwVyn6HfShbpYPjRlcQCLcBGAsYHQ/s1600/sotanghon%2Bchicken%2Bglass%2Bnoodles.jpg" alt="Bihon Guisado">
+      <div class="body">
+        <h3>Bihon Guisado</h3>
+        <p>Stir-fried rice noodles.</p>
+        <div class="price">₱240.00</div>
+      </div>
+    </article>
+  </div>
+</div>
+<div class="category-box">
+  <h2>Beef</h2>
+  <div class="cards-container">
+    <article class="card">
+      <img src="https://th.bing.com/th/id/OIP.eGGhvSBxFDyuWPrde06FCwHaEK?o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Fried Tapa">
+      <div class="body">
+        <h3>Fried Tapa</h3>
+        <p>Cured and fried beef.</p>
+        <div class="price">₱260.00</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://www.jessicagavin.com/wp-content/uploads/2014/01/stir-fried-beef-with-broccoli-1024x1536.jpg" alt="Beef w/ Broccoli">
+      <div class="body">
+        <h3>Beef w/ Broccoli</h3>
+        <p>Beef stir-fried with broccoli.</p>
+        <div class="price">₱290.00</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://recipes.net/wp-content/uploads/2021/11/caldereta-recipe.png" alt="Caldereta">
+      <div class="body">
+        <h3>Caldereta / Bakarita</h3>
+        <p>Beef stewed in tomato sauce with potatoes and vegetables.</p>
+        <div class="price">₱290.00</div>
+      </div>
+    </article>
+  </div>
+</div>
+<div class="category-box">
+  <h2>Fruits</h2>
+  <div class="cards-container">
+    <article class="card">
+      <img src="https://img.freepik.com/premium-photo/ripe-mango-isolated_55883-7207.jpg" alt="Pahu Luto">
+      <div class="body">
+        <h3>Pahu Luto</h3>
+        <p>Ripe mango.</p>
+        <div class="price">₱80.00</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://th.bing.com/th/id/R.3b97e1ee5d6b122c8de251021deb77cb?rik=HjqMvgbyFyyP4Q&riu=http%3a%2f%2fimages.gmanews.tv%2fwebpics%2f2019%2f03%2f640_image005_2019_03_19_16_57_01_1.png&ehk=jJc7%2fzvT0w%2bwwyBTLgzvHTrjZRIIOdE%2fN0L%2fkvmPGIo%3d&risl=&pid=ImgRaw&r=0" alt="Pahu Hilaw">
+      <div class="body">
+        <h3>Pahu Hilaw</h3>
+        <p>Green mango.</p>
+        <div class="price">₱100.00</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://th.bing.com/th/id/R.7eae9530d9d48069ab5829a3ac4e96b1?rik=TxpU1XqrexrBgw&riu=http%3a%2f%2f3.bp.blogspot.com%2f-jjH9jWQIuhk%2fVGrBXQjmupI%2fAAAAAAAAzfA%2fm9NrajM76Wk%2fs1600%2fBenefits%252BAnd%252BNutrition%252BOf%252BBanana%252BFor%252BHealth%252B(4).jpg&ehk=yxTQzi66LPi2%2bklQ7Vbr%2bYgyGDSdlG0OvxEF19v2tkM%3d&risl=&pid=ImgRaw&r=0" alt="Banana">
+      <div class="body">
+        <h3>Banana</h3>
+        <p>Fresh banana.</p>
+        <div class="price">₱15.00</div>
+      </div>
+    </article>
+  </div>
+</div>
+
+</section>
+
+    <section class="section container" id="order">
+      <h2 style="font-family:'Playfair Display',serif">Order Online</h2>
+      <p style="opacity:.8">Choose your favorite dishes and place your order below.</p>
+      <form class="order-form" onsubmit="event.preventDefault();alert('Thank you for your order! We will contact you shortly to confirm.');this.reset();">
+        <label for="dish">Select Dish</label>
+        <select id="dish" required>
+          <option value="">-- Choose a dish --</option>
+           <option value="Tatoy's Lechon Manok">Tatoy's Lechon Manok - ₱360</option>
+        <option value="Dinuguan Manok">Dinuguan Manok - ₱140</option>
+        <option value="Atay Manok">Atay Manok - ₱290</option>
+        <option value="Batikolon">Batikolon - ₱40</option>
+        <option value="Atsara">Atsara - ₱100</option>
+        <option value="Chopsuey">Chopsuey - ₱240</option>
+        <option value="Kangkong">Kangkong - ₱130</option>
+        <option value="Gising Gising">Gising Gising - ₱170</option>
+        <option value="Kinilaw na Tangigue">Kinilaw na Tangigue - ₱190</option>
+        <option value="Kinilaw na Pasayan">Kinilaw na Pasayan - ₱250</option>
+        <option value="Grilled Lucos">Grilled Lucos - ₱260</option>
+        <option value="Sizzling Lucos">Sizzling Lucos - ₱290</option>
+        <option value="Grilled Tangigue">Grilled Tangigue - ₱240 up</option>
+        <option value="Grilled Bangrus">Grilled Bangrus - ₱340 up</option>
+        <option value="Grilled Boneless Bangrus">Grilled Boneless Bangrus - ₱340 up</option>
+        <option value="Grilled Sibingan">Grilled Sibingan - ₱480 up</option>
+        <option value="Grilled Pantat">Grilled Pantat - ₱200 up</option>
+        <option value="Pasayan Steamed">Pasayan Steamed - ₱250</option>
+        <option value="Pasayan Buttered Garlic">Pasayan Buttered Garlic - ₱280</option>
+        <option value="Lucon Lucon">Lucon Lucon - ₱270</option>
+        <option value="Lucon">Lucon - ₱150 up</option>
+        <option value="Kasag">Kasag - ₱150 up</option>
+        <option value="Alimango">Alimango - ₱350 up</option>
+        <option value="Adobado (Alimusan)">Adobado (Alimusan) - ₱140</option>
+        <option value="Lato (Seaweeds)">Lato (Seaweeds) - ₱130</option>
+        <option value="Squid Rings">Squid Rings - ₱290</option>
+        <option value="Camaron">Camaron - ₱290</option>
+        <option value="Talaba Steamed">Talaba (Steamed) - ₱80</option>
+        <option value="Talaba Baked">Talaba (Baked) - ₱190</option>
+        <option value="Scallops Baked">Scallops (Baked) - ₱270</option>
+        <option value="Diwal Sugba">Diwal Sugba - ₱320</option>
+        <option value="Managat">Managat - ₱480 up</option>
+        <option value="Fish Soup">Fish Soup - ₱80</option>
+        <option value="Pasayan Sigang">Pasayan Sigang - ₱370</option>
+        <option value="Binakol">Binakol - ₱500</option>
+        <option value="Nylon Shells">Nylon Shells - ₱270</option>
+        <option value="Diwal Soup">Diwal (Soup) - ₱350</option>
+        <option value="1 Whole Lechon Baboy">1 Whole Lechon Baboy - ₱9,000</option>
+        <option value="Lechon Baboy 1/4 Kilo">Lechon Baboy (1/4 Kilo) - ₱275/₱300</option>
+        <option value="Lechon Baboy 1/2 Kilo">Lechon Baboy (1/2 Kilo) - ₱550/₱600</option>
+        <option value="Dinuguan Baboy">Dinuguan Baboy - ₱140</option>
+        <option value="Atay Baboy">Atay Baboy - ₱45</option>
+        <option value="Pork Chop">Pork Chop - ₱260</option>
+        <option value="Meatballs">Meatballs - ₱260</option>
+        <option value="Fried Lumpia">Fried Lumpia - ₱260</option>
+        <option value="Sizzling Sisig">Sizzling Sisig - ₱260</option>
+        <option value="Chicharon Bulaklak">Chicharon Bulaklak - ₱260</option>
+        <option value="Lechon Kawali">Lechon Kawali - ₱260</option>
+        <option value="Crispy Pata">Crispy Pata - ₱580 up</option>
+        <option value="Plain Rice">Plain Rice - ₱80</option>
+        <option value="1 Cup Rice">1 Cup Rice - ₱35</option>
+        <option value="1/2 Cup Rice">1/2 Cup Rice - ₱20</option>
+        <option value="Garlic Rice">Garlic Rice - ₱110</option>
+        <option value="Fried Rice">Fried Rice - ₱120</option>
+        <option value="Valenciana">Valenciana - ₱140</option>
+        <option value="Sotanghon Guisado">Sotanghon Guisado - ₱240</option>
+        <option value="Bihon Guisado">Bihon Guisado - ₱240</option>
+        <option value="Fried Tapa">Fried Tapa - ₱260</option>
+        <option value="Beef w/ Broccoli">Beef w/ Broccoli - ₱290</option>
+        <option value="Caldereta / Bakarita">Caldereta / Bakarita - ₱290</option>
+        <option value="Pahu Luto">Pahu Luto - ₱80</option>
+        <option value="Pahu Hilaw">Pahu Hilaw - ₱100</option>
+        <option value="Banana">Banana - ₱15</option>
+        </select>
+
+        <label for="quantity">Quantity</label>
+        <input type="number" id="quantity" min="1" max="20" required>
+
+        <label for="name">Full Name</label>
+        <input type="text" id="name" required>
+
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" required>
+
+        <label for="address">Delivery Address</label>
+        <input type="text" id="address" required>
+        <button type="submit">Place Order</button>
+      </form>
+    </section>
+
+    <section class="section container" id="about">
+      <div class="about">
+        <img src="https://i.ytimg.com/vi/k84sCZiFFHw/maxresdefault.jpg" alt="Founders photo">
+        <div class="text">
+          <h2>Our Story</h2>
+          <p>Founded in the 1970s in Iloilo, Tatoy's grew from a small family-run eatery to a beloved local institution. Rooted in Ilonggo traditions, we emphasize hearty flavors, community, and fresh local ingredients.</p>
+          <p><a class="btn" href="https://dailyguardian.com.ph/tatoys-manukan-a-legacy-of-good-food-love-and-hard-work/">Learn More</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="locations">
+      <h2 style="font-family:'Playfair Display',serif">Locations</h2>
+      <div class="locations" style="margin-top:1rem">
+         <div class="loc">
+          <h3>Sto. Nino Sur Arevalo, Iloilo City</h3>
+          <p><strong>Address:</strong> Villa Arevalo District, Iloilo City</p>
+          <p><strong>Phone:</strong> (+63) 9817666187</p>
+          <p><strong>Hours:</strong> 10:00 AM — 10:00 PM</p>
+        </div>
+        <div class="loc">
+          <h3>Atria Park</h3>
+          <p><strong>Address:</strong> Atria Park, Iloilo City</p>
+          <p><strong>Phone:</strong> (+63) 9278743848</p>
+          <p><strong>Hours:</strong> 10:00 AM — 10:00 PM</p>
+        </div>
+        <div class="loc">
+          <h3>Iloilo Airport</h3>
+          <p><strong>Address:</strong> Iloilo International Airport</p>
+          <p><strong>Phone:</strong> (+63) 9636631529</p>
+          <p><strong>Hours:</strong> 7:00 AM — 9:00 PM</p>
+        </div>
+      </div>
+    </section>
+
+<section class="section container" id="contact" style="padding:4rem 1rem;background:linear-gradient(to right,#fffdf8,#fef7f2);border-radius:16px;box-shadow:0 4px 12px rgba(0,0,0,0.1);text-align:center;">
+  <h2 style="font-family:'Playfair Display',serif;font-size:2rem;margin-bottom:.5rem;color:#3a2e1f;">Contact Us</h2>
+  <p style="opacity:.8;font-size:1rem;max-width:600px;margin:0 auto 2rem;">Have a question or want to book a table? Send us a message and we’ll get back to you soon.</p>
+
+  <form style="max-width:720px;margin:0 auto;text-align:left;display:flex;flex-direction:column;gap:1.2rem;" onsubmit="event.preventDefault();alert('This is a demo form. Connect backend to enable.')">
+    <div class="form-row" style="display:flex;flex-direction:column;gap:.3rem;">
+      <label for="name" style="font-weight:600;color:#3a2e1f;">Name</label>
+      <input id="name" required style="padding:.75rem 1rem;border:1px solid #ccc;border-radius:8px;font-size:1rem;transition:.3s;">
+    </div>
+
+    <div class="form-row" style="display:flex;flex-direction:column;gap:.3rem;">
+      <label for="email" style="font-weight:600;color:#3a2e1f;">Email</label>
+      <input id="email" type="email" required style="padding:.75rem 1rem;border:1px solid #ccc;border-radius:8px;font-size:1rem;transition:.3s;">
+    </div>
+
+    <div class="form-row" style="display:flex;flex-direction:column;gap:.3rem;">
+      <label for="subject" style="font-weight:600;color:#3a2e1f;">Subject</label>
+      <input id="subject" style="padding:.75rem 1rem;border:1px solid #ccc;border-radius:8px;font-size:1rem;transition:.3s;">
+    </div>
+
+    <div class="form-row" style="display:flex;flex-direction:column;gap:.3rem;">
+      <label for="message" style="font-weight:600;color:#3a2e1f;">Message</label>
+      <textarea id="message" rows="5" style="padding:.75rem 1rem;border:1px solid #ccc;border-radius:8px;font-size:1rem;transition:.3s;resize:vertical;"></textarea>
+    </div>
+
+    <div style="display:flex;gap:1rem;justify-content:flex-end;margin-top:.5rem;">
+      <button class="btn" type="submit" style="background:#b45f06;color:#fff;border:none;padding:.75rem 2rem;border-radius:8px;cursor:pointer;font-size:1rem;transition:.3s;">Send Message</button>
+      <button type="reset" style="padding:.75rem 2rem;border-radius:8px;border:1px solid #ddd;background:#fff;color:#444;font-size:1rem;cursor:pointer;transition:.3s;">Clear</button>
+    </div>
+  </form>
+
+  <div style="margin-top:2rem;font-size:.95rem;color:#555;">
+    <p><strong>📞 Phone:</strong> (+63) 9817666187</p>
+    <p><strong>📧 Email:</strong> tatoysrestaurant@gmail.com</p>
+    <p><strong>📍 Facebook:</strong> <a href="https://www.facebook.com/tatoysiloilo" target="_blank" style="color:#b45f06;text-decoration:none;">Tatoy’s Manokan & Seafood</a></p>
+  </div>
+</section>
+  </main>
+
+  <footer>
+    <div class="container" style="text-align:center">
+      © 2025 Tatoy's Manokan and Seafood Restaurant — All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    document.querySelector('.mobile-toggle')?.addEventListener('click',function(){
+      const ul=document.querySelector('nav ul');
+      if(!ul)return;
+      if(ul.style.display==='flex')ul.style.display='none';
+      else ul.style.display='flex';
+      ul.style.flexDirection='column';
+      ul.style.background='white';
+      ul.style.position='absolute';
+      ul.style.right='1rem';
+      ul.style.top='64px';
+      ul.style.padding='1rem';
+      ul.style.borderRadius='8px';
+      ul.style.boxShadow='0 8px 30px rgba(0,0,0,0.12)';
+    });
+  </script>
+</body>
+</html>
